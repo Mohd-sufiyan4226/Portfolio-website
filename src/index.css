@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c69d5c;
+  --color-primary-light: #d4b07a;
+  --color-primary-dark: #a8824a;
+  --color-charcoal: #0c0c0e;
+  --color-charcoal-light: #141416;
+  --color-charcoal-card: #1a1a1e;
+  --color-charcoal-border: #2a2a30;
+  --color-gold-soft: #e8d5b5;
+  --color-muted: #8a8a96;
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-family-display: "Syne", system-ui, sans-serif;
+  --font-family-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-charcoal text-muted font-body antialiased overflow-x-hidden;
+    cursor: none;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-white;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      cursor: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08];
+  }
+
+  .glass-hover {
+    @apply transition-all duration-500 hover:bg-white/[0.06] hover:border-primary/30;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-gold-soft to-primary bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32 px-5 md:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
